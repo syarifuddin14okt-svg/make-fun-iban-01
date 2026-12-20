@@ -110,3 +110,4 @@ while (i < len) {
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(outDir + '/' + name.slice(0, -3) + '.out', out.subarray(0, op));
+// Revision note: byte-level single pass with running mod-97 avoids per-line string allocation.
