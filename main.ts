@@ -6,7 +6,9 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 // it grows past 10^7, so no BigInt and no per-line allocation.
 // Lines already known invalid are skipped with a native memchr
 // (Buffer.indexOf) to the next newline. Output is written as
-// bytes into a preallocated, growable buffer.
+// bytes into a preallocated, growable buffer. Non-ASCII bytes need
+// no decoding: they fail the A-Z / digit ranges exactly as the
+// decoded letter outside A-Z would.
 
 const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
